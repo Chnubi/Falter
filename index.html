@@ -64,6 +64,13 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:calc(var(--radius
 .data-top{display:grid;gap:28px;align-items:center;margin-bottom:28px}
 .data-top img{width:100%;height:auto;mix-blend-mode:multiply}
 .grid{display:grid;gap:20px}
+.hscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;cursor:grab;overscroll-behavior-x:contain;scrollbar-color:var(--accent) transparent}
+.hscroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.hscroll .card{flex:0 0 min(400px,82vw);scroll-snap-align:start}
+.hscroll .card .big{font-size:clamp(28px,3.4vw,40px)}
+.hbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.hbtns button{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);background:transparent;color:var(--accent);font-size:26px;line-height:1;cursor:pointer}
+.hbtns button:hover{background:var(--accent);color:#fff}
 .card{background:var(--card);border-radius:var(--radius);padding:32px}
 .card.white{background:var(--white)}
 .card .big{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--accent);line-height:1.05;margin-bottom:10px}
@@ -178,6 +185,13 @@ footer a{color:var(--ink)}
         <p><strong>Kooperation:</strong> Zusammenarbeit mit sozialen Institutionen wie Velostation Bern, Lehrwerkstätte Bern und Drahtesel.</p>
       </div>
     </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Willst du mitwirken? Werde Mitglied!</h3>
+      <p>Jede und jeder darf dem Verein beitreten. Die Mitgliedschaft kostet 20 CHF pro Jahr.</p>
+      <p>Alle sind willkommen, bei der Entwicklung mitzuwirken und ihre Ideen einzubringen.</p>
+      <p>Interessierte melden sich unter <a href="mailto:[E-MAIL]">[E-MAIL]</a> <span class="todo">[E-Mail-Adresse folgt]</span></p>
+    </div>
   </div>
 </section>
 
@@ -188,51 +202,48 @@ footer a{color:var(--ink)}
     <div class="data-top">
       <div>
         <h2>So funktioniert der falter</h2>
-        <p style="margin-top:20px">Die Velostation Bern integriert das Faltsystem des Vereins falt.it in alte Stahlvelos. So entstehen «falter» mit grossen Rädern. Jedes Velo bleibt ein Unikat.</p>
-        <p style="margin-top:14px">Der Faltmechanismus wird in ein bestehendes Stahlvelo eingebaut und ist nur auf den zweiten Blick erkennbar. Der klassische Diamantrahmen wird dabei nur geringfügig verändert.</p>
+        <p style="margin-top:20px">Als Basis dienen alte Stahlrahmen. Unser Faltmechanismus macht daraus ein Faltrad, ähnlich einem Brompton. So entstehen «falter» mit grossen Rädern, und jedes Velo bleibt ein Unikat.</p>
+        <p style="margin-top:14px">Der Faltmechanismus ist nur auf den zweiten Blick erkennbar. Der klassische Diamantrahmen wird nur geringfügig verändert, und das Velo wird durch den Faltmechanismus nur geringfügig schwerer.</p>
       </div>
       <img src="Bilder/falter-gefaltet.png" alt="Zusammengefaltetes Stahlvelo mit zwei grossen Rädern" loading="lazy">
     </div>
 
-    <div class="grid three">
+    <div class="hscroll" id="hscroll" tabindex="0" role="region" aria-label="Eigenschaften des falters, seitlich scrollbar">
       <div class="card">
-        <div class="big">2 + 1</div>
+        <div class="big">Faltmechanismus</div>
         <h3>Zwei Gelenke, eine Kupplung</h3>
-        <p>Die zwei Gelenke sitzen am Oberrohr, jedes mit eigenem Winkel. Die Kupplung sitzt am Unterrohr und öffnet sich mit einem Drehverschluss.</p>
+        <p>Vom Verein falt.it entwickelt: zwei Gelenke am Oberrohr, je speziell für ihre Stelle. Die Kupplung am Unterrohr mit Drehverschluss ist ein bestehendes System.</p>
       </div>
-      <div class="card">
+      <div class="card white">
         <div class="big">26–28 Zoll</div>
         <h3>Grosse Räder</h3>
-        <p>Wie bei einem normalen Velo, nicht wie bei einem kleinen Klappvelo mit 16 bis 20 Zoll. Gut für längere Strecken.</p>
+        <p>Wie bei einem normalen Velo, nicht wie bei einem kleinen Klappvelo mit 16 bis 20 Zoll. Ideal für längere Strecken und ein angenehmes Fahrgefühl.</p>
       </div>
       <div class="card">
         <div class="big">1960er–1990er</div>
         <h3>Basis: alte Stahlrahmen</h3>
-        <p>Das Gelenk soll auf fast alle Diamant-Stahlrahmen aus diesen Jahrzehnten passen. Umbau durch die Velostation Bern.</p>
+        <p>Das Gelenk soll auf fast alle Diamant-Stahlrahmen aus diesen Jahrzehnten passen. Den Einbau des Faltmechanismus übernehmen unsere Partner.</p>
       </div>
       <div class="card white">
         <div class="big">Handgepäck</div>
         <h3>Im Zug dabei</h3>
         <p>Zusammengeklappte Faltvelos gelten bei den Bahnen als Handgepäck und brauchen keinen Fahrausweis.</p>
       </div>
-      <div class="card white">
-        <div class="big">Wenig Platz</div>
-        <h3>Gefaltet verstaut</h3>
-        <p>Im Zug-Gepäckabteil, in der Wohnung oder am Arbeitsplatz. Rampen und Lifte bei Veloabstellplätzen fallen weniger ins Gewicht.</p>
-      </div>
-      <div class="card white">
+      <div class="card">
         <div class="big">Unikat</div>
         <h3>Jedes Velo einzigartig</h3>
         <p>Ein einheitlicher Faltmechanismus, aber jeder Rahmen hat seine eigene Form und Geschichte.</p>
       </div>
     </div>
+    <div class="hbtns" aria-hidden="true"><button type="button" id="hprev" tabindex="-1" aria-label="zurück">‹</button><button type="button" id="hnext" tabindex="-1" aria-label="weiter">›</button></div>
 
     <div class="card white" style="margin-top:20px">
       <h3>So entsteht ein falt.it</h3>
       <p><strong>1.</strong> Die Velostation Bern wählt alte Fahrräder mit passendem Stahlrahmen aus.</p>
-      <p><strong>2.</strong> Die Lehrwerkstätte Bern fertigt die schlichten Faltgelenke.</p>
+      <p><strong>2.</strong> Die Technische Fachschule Bern fertigt unseren Faltmechanismus.</p>
       <p><strong>3.</strong> Die Velostation Bern integriert die Gelenke in den Rahmen und baut das Velo zusammen.</p>
-      <p><strong>4.</strong> Fertig ist ein faltbarer «falter». Jeder davon ein Unikat.</p>
+      <p><strong>4.</strong> Fertig ist ein «falter». Jeder davon ein Unikat.</p>
+      <p class="source" style="margin-top:16px">Zurzeit ist der Einbau des Faltmechanismus nur für ausgewählte Fahrräder vorgesehen. Mit genügend Erfahrung kann das Konzept erweitert werden. Dann könnte man sein eigenes Velo zum Einbau vorbeibringen, ganz nach dem Motto «bring.it – falt.it».</p>
     </div>
 
     <div class="card" style="margin-top:20px">
@@ -327,5 +338,26 @@ footer a{color:var(--ink)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var h=document.getElementById('hscroll'); if(!h)return;
+  var step=function(){return Math.min(420,h.clientWidth*.85)};
+  document.getElementById('hprev').onclick=function(){h.scrollBy({left:-step(),behavior:'smooth'})};
+  document.getElementById('hnext').onclick=function(){h.scrollBy({left:step(),behavior:'smooth'})};
+  /* Mausrad: senkrechtes Scrollen läuft seitwärts, solange noch Platz ist; an den Enden scrollt die Seite weiter */
+  h.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    var max=h.scrollWidth-h.clientWidth, x=h.scrollLeft;
+    if((e.deltaY>0&&x>=max-1)||(e.deltaY<0&&x<=0))return;
+    e.preventDefault(); h.scrollLeft+=e.deltaY;
+  },{passive:false});
+  /* Ziehen mit der Maus */
+  var down=false,sx=0,sl=0,moved=false;
+  h.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=h.scrollLeft;});
+  window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;h.classList.add('drag');}h.scrollLeft=sl-dx;});
+  window.addEventListener('pointerup',function(){down=false;h.classList.remove('drag');});
+  h.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){h.scrollBy({left:step(),behavior:'smooth'});e.preventDefault()}if(e.key==='ArrowLeft'){h.scrollBy({left:-step(),behavior:'smooth'});e.preventDefault()}});
+})();
+</script>
 </body>
 </html>
