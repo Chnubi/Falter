@@ -62,12 +62,16 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:calc(var(--radius
 
 /* Technische Daten */
 .data-top{display:grid;gap:28px;align-items:center;margin-bottom:28px}
-.data-top img{width:100%;height:auto;border-radius:var(--radius)}
+.data-top img{width:100%;max-width:400px;height:auto;border-radius:var(--radius);justify-self:center}
 .grid{display:grid;gap:20px}
 .hscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;cursor:grab;overscroll-behavior-x:contain;scrollbar-color:var(--accent) transparent}
 .hscroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .hscroll .card,.hscroll .step{flex:0 0 min(400px,82vw);scroll-snap-align:start}
-.step .pic{display:block;width:calc(100% + 64px);margin:-32px -32px 22px;max-width:none;height:200px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0}
+.step{--pad:32px}
+.slides{position:relative;width:calc(100% + var(--pad)*2);margin:calc(var(--pad)*-1) calc(var(--pad)*-1) 22px;height:220px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;background:var(--card)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.slides img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
 .step:nth-child(even){background:var(--card)}
 .hscroll .card .big{font-size:clamp(28px,3.4vw,40px)}
 .hbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
@@ -126,6 +130,7 @@ footer a{color:var(--ink)}
   .grid.two{grid-template-columns:repeat(2,1fr)}
   .timeline{grid-template-columns:repeat(2,1fr)}
   .card,.step{padding:40px}
+  .step{--pad:40px}
   .survey{padding:56px}
 }
 
@@ -141,6 +146,7 @@ footer a{color:var(--ink)}
   .label{font-size:12px;margin-bottom:10px}
   :root{--radius:28px}
   .card,.step{padding:26px}
+  .step{--pad:26px}
   .survey{padding:36px}
   .survey p{font-size:17px}
   .card .big{font-size:clamp(26px,3.6vw,36px)}
@@ -305,6 +311,16 @@ footer a{color:var(--ink)}
         <h3 style="margin-top:10px">Funktionierender Prototyp</h3>
         <p>Der falter wird gefaltet, getestet und weiterentwickelt. <span class="todo">[Stand prüfen und ergänzen]</span></p>
       </div>
+      <div class="step">
+        <div class="slides" data-slides aria-label="Bilder vom ersten Prototyp, wechseln automatisch">
+          <img class="on" src="Bilder/IMG_6022.jpeg" alt="Erster Prototyp des falters" loading="lazy">
+          <img src="Bilder/IMG_6024.jpeg" alt="Erster Prototyp des falters, weitere Ansicht" loading="lazy">
+        </div>
+        <div class="dot" aria-hidden="true"></div>
+        <div class="date">Herbst 2023</div>
+        <h3 style="margin-top:10px">Entwicklung der Idee</h3>
+        <p>Ein Architekt, der oft auf Baustellen unterwegs ist, setzte auf ein Brompton, war mit dem Fahrerlebnis aber nicht zufrieden. So entstand die Idee eines Faltrads mit grossen Rädern aus einem alten Stahlrahmen. Der erste selbst gebaute Prototyp brachte erste Aha-Erlebnisse.</p>
+      </div>
     </div>
     <div class="hbtns" aria-hidden="true"><button type="button" tabindex="-1" data-dir="-1" aria-label="zurück">‹</button><button type="button" tabindex="-1" data-dir="1" aria-label="weiter">›</button></div>
     <p class="note">Geplanter Ablauf. Details und Zuständigkeiten zwischen Verein, Velostation Bern und Technischer Fachschule Bern werden noch geklärt.</p>
@@ -393,6 +409,16 @@ footer a{color:var(--ink)}
       if(e.key==='ArrowRight'){h.scrollBy({left:step(),behavior:'smooth'});e.preventDefault()}
       if(e.key==='ArrowLeft'){h.scrollBy({left:-step(),behavior:'smooth'});e.preventDefault()}
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slides]').forEach(function(box){
+    var im=box.querySelectorAll('img'),i=0;
+    if(im.length<2||reduce)return;
+    setInterval(function(){im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},4000);
   });
 })();
 </script>
