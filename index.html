@@ -66,7 +66,9 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:calc(var(--radius
 .grid{display:grid;gap:20px}
 .hscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;cursor:grab;overscroll-behavior-x:contain;scrollbar-color:var(--accent) transparent}
 .hscroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.hscroll .card{flex:0 0 min(400px,82vw);scroll-snap-align:start}
+.hscroll .card,.hscroll .step{flex:0 0 min(400px,82vw);scroll-snap-align:start}
+.step .pic{display:block;width:calc(100% + 64px);margin:-32px -32px 22px;max-width:none;height:200px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0}
+.step:nth-child(even){background:var(--card)}
 .hscroll .card .big{font-size:clamp(28px,3.4vw,40px)}
 .hbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .hbtns button{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);background:transparent;color:var(--accent);font-size:26px;line-height:1;cursor:pointer}
@@ -172,7 +174,8 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <span class="label">Verein</span>
     <h2 style="margin-bottom:32px">Verein falt.it</h2>
-    <p style="max-width:760px;margin:0 0 28px">Der Verein für eine faltbare Velokultur entwickelt ein Faltsystem für bestehende Stahlvelos. Damit werden alte Velos zu «faltern», die im ÖV als Handgepäck mitfahren.</p>
+    <h3 style="margin-bottom:10px">Wer wir sind</h3>
+    <p style="max-width:760px;margin:0 0 28px">Wir sind der Verein für eine faltbare Velokultur, kurz falt.it, mit Sitz in Zweisimmen. Aktuell sind wir zu dritt, mit ganz unterschiedlichem Hintergrund: von der Architektur über den Velobau bis zum Ingenieurwesen. Gemeinsam entwickeln wir einen Faltmechanismus, der alte Stahlvelos zu «faltern» macht, und bauen dafür ein Netzwerk mit Partnern auf.</p>
     <div class="grid two">
       <div class="card">
         <h3>Unsere Vision</h3>
@@ -182,7 +185,7 @@ footer a{color:var(--ink)}
         <h3>Unsere Charta</h3>
         <p><strong>reduce:</strong> weniger Auto fahren, altes Velo erneuern statt neu kaufen.</p>
         <p><strong>reuse, recycle:</strong> graue Energie minimieren, im Kreislauf denken (Cradle to Cradle).</p>
-        <p><strong>Kooperation:</strong> Zusammenarbeit mit sozialen Institutionen wie Velostation Bern, Lehrwerkstätte Bern und Drahtesel.</p>
+        <p><strong>Kooperation:</strong> Zusammenarbeit mit sozialen Institutionen wie z. B. der Velostation Bern, der Technischen Fachschule Bern und Drahtesel.</p>
       </div>
     </div>
 
@@ -208,7 +211,7 @@ footer a{color:var(--ink)}
       <img src="Bilder/falter-gefaltet.png" alt="Zusammengefaltetes Stahlvelo mit zwei grossen Rädern" loading="lazy">
     </div>
 
-    <div class="hscroll" id="hscroll" tabindex="0" role="region" aria-label="Eigenschaften des falters, seitlich scrollbar">
+    <div class="hscroll" tabindex="0" role="region" aria-label="Eigenschaften des falters, seitlich scrollbar">
       <div class="card">
         <div class="big">Faltmechanismus</div>
         <h3>Zwei Gelenke, eine Kupplung</h3>
@@ -235,7 +238,7 @@ footer a{color:var(--ink)}
         <p>Ein einheitlicher Faltmechanismus, aber jeder Rahmen hat seine eigene Form und Geschichte.</p>
       </div>
     </div>
-    <div class="hbtns" aria-hidden="true"><button type="button" id="hprev" tabindex="-1" aria-label="zurück">‹</button><button type="button" id="hnext" tabindex="-1" aria-label="weiter">›</button></div>
+    <div class="hbtns" aria-hidden="true"><button type="button" tabindex="-1" data-dir="-1" aria-label="zurück">‹</button><button type="button" tabindex="-1" data-dir="1" aria-label="weiter">›</button></div>
 
     <div class="card white" style="margin-top:20px">
       <h3>So entsteht ein falt.it</h3>
@@ -253,11 +256,6 @@ footer a{color:var(--ink)}
       <p class="source" style="margin-top:12px">Quellen: Bundesamt für Statistik (BFS), Bundesamt für Raumentwicklung (ARE), Hochparterre «Stadt Land Velo», April 2022</p>
     </div>
 
-    <div class="grid two" style="margin-top:20px">
-      <div class="card"><h3>Gewicht und Faltmass</h3><p><span class="todo">[in Abklärung]</span></p></div>
-      <div class="card"><h3>Preis des Umbaus</h3><p><span class="todo">[in Abklärung]</span> Wir fragen mit der Umfrage nach euren Vorstellungen.</p></div>
-    </div>
-    <p class="source">Faltmechanismus inspiriert vom Design von Philip Crewe, weiterentwickelt für bestehende Stahlrahmen. Gelenke werden in der nächsten Phase weiterentwickelt und getestet.</p>
   </div>
 </section>
 
@@ -266,21 +264,22 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <span class="label">Projektstand</span>
     <h2 style="margin-bottom:32px">Wo wir stehen</h2>
-    <div class="timeline">
-      <div class="step">
-        <div class="dot" aria-hidden="true"></div>
-        <div class="date">Ende 2026</div>
-        <h3 style="margin-top:10px">Funktionierender Prototyp</h3>
-        <p>Der falter wird gefaltet, getestet und weiterentwickelt. <span class="todo">[Stand prüfen und ergänzen]</span></p>
-      </div>
+    <div class="hscroll" tabindex="0" role="region" aria-label="Projektstand, seitlich scrollbar. Neuester Eintrag zuerst.">
       <div class="step">
         <div class="dot" aria-hidden="true"></div>
         <div class="date">Frühling 2027</div>
         <h3 style="margin-top:10px">Businessplan und Rechtliches</h3>
         <p>Businessplan erstellt, rechtliche Abklärungen abgeschlossen.</p>
       </div>
+      <div class="step">
+        <div class="dot" aria-hidden="true"></div>
+        <div class="date">Ende 2026</div>
+        <h3 style="margin-top:10px">Funktionierender Prototyp</h3>
+        <p>Der falter wird gefaltet, getestet und weiterentwickelt. <span class="todo">[Stand prüfen und ergänzen]</span></p>
+      </div>
     </div>
-    <p class="note">Geplanter Ablauf. Details und Zuständigkeiten zwischen Verein, Velostation Bern und Lehrwerkstätte Bern werden noch geklärt.</p>
+    <div class="hbtns" aria-hidden="true"><button type="button" tabindex="-1" data-dir="-1" aria-label="zurück">‹</button><button type="button" tabindex="-1" data-dir="1" aria-label="weiter">›</button></div>
+    <p class="note">Geplanter Ablauf. Details und Zuständigkeiten zwischen Verein, Velostation Bern und Technischer Fachschule Bern werden noch geklärt.</p>
   </div>
 </section>
 
@@ -340,23 +339,33 @@ footer a{color:var(--ink)}
 
 <script>
 (function(){
-  var h=document.getElementById('hscroll'); if(!h)return;
-  var step=function(){return Math.min(420,h.clientWidth*.85)};
-  document.getElementById('hprev').onclick=function(){h.scrollBy({left:-step(),behavior:'smooth'})};
-  document.getElementById('hnext').onclick=function(){h.scrollBy({left:step(),behavior:'smooth'})};
-  /* Mausrad: senkrechtes Scrollen läuft seitwärts, solange noch Platz ist; an den Enden scrollt die Seite weiter */
-  h.addEventListener('wheel',function(e){
-    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
-    var max=h.scrollWidth-h.clientWidth, x=h.scrollLeft;
-    if((e.deltaY>0&&x>=max-1)||(e.deltaY<0&&x<=0))return;
-    e.preventDefault(); h.scrollLeft+=e.deltaY;
-  },{passive:false});
-  /* Ziehen mit der Maus */
-  var down=false,sx=0,sl=0,moved=false;
-  h.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=h.scrollLeft;});
-  window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;h.classList.add('drag');}h.scrollLeft=sl-dx;});
-  window.addEventListener('pointerup',function(){down=false;h.classList.remove('drag');});
-  h.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){h.scrollBy({left:step(),behavior:'smooth'});e.preventDefault()}if(e.key==='ArrowLeft'){h.scrollBy({left:-step(),behavior:'smooth'});e.preventDefault()}});
+  var all=document.querySelectorAll('.hscroll');
+  all.forEach(function(h){
+    var btns=h.nextElementSibling;
+    var step=function(){return Math.min(420,h.clientWidth*.85)};
+    if(btns&&btns.classList.contains('hbtns')){
+      btns.querySelectorAll('button').forEach(function(b){
+        b.addEventListener('click',function(){h.scrollBy({left:step()*Number(b.dataset.dir),behavior:'smooth'})});
+      });
+    }
+    /* Mausrad: senkrechtes Scrollen läuft seitwärts, solange noch Platz ist; an den Enden scrollt die Seite weiter */
+    h.addEventListener('wheel',function(e){
+      if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+      var max=h.scrollWidth-h.clientWidth,x=h.scrollLeft;
+      if(max<=1)return;
+      if((e.deltaY>0&&x>=max-1)||(e.deltaY<0&&x<=0))return;
+      e.preventDefault();h.scrollLeft+=e.deltaY;
+    },{passive:false});
+    /* Ziehen mit der Maus */
+    var down=false,sx=0,sl=0;
+    h.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=h.scrollLeft;});
+    window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)h.classList.add('drag');h.scrollLeft=sl-dx;});
+    window.addEventListener('pointerup',function(){down=false;h.classList.remove('drag');});
+    h.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){h.scrollBy({left:step(),behavior:'smooth'});e.preventDefault()}
+      if(e.key==='ArrowLeft'){h.scrollBy({left:-step(),behavior:'smooth'});e.preventDefault()}
+    });
+  });
 })();
 </script>
 </body>
