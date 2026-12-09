@@ -66,7 +66,8 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:calc(var(--radius
 .data-top img{width:100%;max-width:300px;height:auto;border-radius:var(--radius);justify-self:center}
 .grid{display:grid;gap:20px}
 .hscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;cursor:grab;overscroll-behavior-x:contain;scrollbar-color:var(--accent) transparent}
-.hscroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.hscroll.nosnap{scroll-snap-type:none;scroll-behavior:auto}
+.hscroll.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
 .hscroll .card,.hscroll .step{flex:0 0 min(400px,82vw);scroll-snap-align:start}
 .step{--pad:32px}
 .slides{position:relative;width:calc(100% + var(--pad)*2);margin:calc(var(--pad)*-1) calc(var(--pad)*-1) 22px;height:220px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;background:var(--card)}
@@ -455,7 +456,11 @@ footer a{color:var(--ink)}
       var max=h.scrollWidth-h.clientWidth,x=h.scrollLeft;
       if(max<=1)return;
       if((e.deltaY>0&&x>=max-1)||(e.deltaY<0&&x<=0))return;
-      e.preventDefault();h.scrollLeft+=e.deltaY;
+      var dy=e.deltaMode===1?e.deltaY*40:(e.deltaMode===2?e.deltaY*h.clientWidth:e.deltaY);
+      e.preventDefault();
+      h.classList.add('nosnap');          /* Einrasten kurz aus, sonst springt die Reihe zurück */
+      h.scrollLeft+=dy;
+      clearTimeout(h._wt);h._wt=setTimeout(function(){h.classList.remove('nosnap')},180);
     },{passive:false});
     /* Ziehen mit der Maus */
     var down=false,sx=0,sl=0;
