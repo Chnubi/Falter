@@ -64,6 +64,8 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:calc(var(--radius
 /* Technische Daten */
 .data-top{display:grid;gap:28px;align-items:center;margin-bottom:28px}
 .data-top img{width:100%;max-width:300px;height:auto;border-radius:var(--radius);justify-self:center}
+.data-top .tech-slides{width:100%;max-width:420px;height:auto;aspect-ratio:4/3;margin:0;justify-self:center;border-radius:var(--radius)}
+.data-top .tech-slides img{max-width:none;border-radius:0}
 .grid{display:grid;gap:20px}
 .hscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;cursor:grab;overscroll-behavior-x:contain;scrollbar-color:var(--accent) transparent}
 .hscroll.nosnap{scroll-snap-type:none;scroll-behavior:auto}
@@ -250,7 +252,11 @@ footer a{color:var(--ink)}
         <p style="margin-top:20px">Als Basis dienen alte Stahlrahmen. Unser Faltmechanismus macht daraus ein Faltrad, ähnlich einem Brompton. So entstehen «falter» mit grossen Rädern, und jedes Velo bleibt ein Unikat.</p>
         <p style="margin-top:14px">Der Faltmechanismus ist nur auf den zweiten Blick erkennbar. Der klassische Diamantrahmen wird nur geringfügig verändert, und das Velo wird durch den Faltmechanismus nur geringfügig schwerer.</p>
       </div>
-      <img src="Bilder/IMG_6492.jpeg" alt="Der falter, ein Stahlvelo mit Faltmechanismus" loading="lazy">
+      <div class="slides tech-slides" data-slides aria-label="Bilder des falters, wechseln automatisch">
+        <img class="on" src="Bilder/IMG_6492.jpeg" alt="Der falter, ein Stahlvelo mit Faltmechanismus" loading="lazy">
+        <img src="Bilder/IMG_6677.jpeg" alt="Der falter ausgeklappt, ein Stahlvelo mit grossen Rädern" loading="lazy">
+        <img src="Bilder/IMG_6679.jpeg" alt="Der falter zusammengefaltet mit den beiden Rädern nebeneinander" loading="lazy">
+      </div>
     </div>
 
     <div class="hscroll" tabindex="0" role="region" aria-label="Eigenschaften des falters, seitlich scrollbar">
